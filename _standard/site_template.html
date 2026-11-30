@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HEP-KE MCP Servers</title>
+<meta name="description" content="A library of science MCP servers for cosmology and physics: public datasets, analysis codes and emulators as agent tools, with server-side skills and optional DOE HPC dispatch through IRI and Globus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='16.5' cy='7.5' r='3.4' fill='%23a96b0e'/%3E%3Cpath d='M14 10.5 3.5 20.5M15.5 12.5 8 19.5M12.5 9.5 6 14.5' stroke='%23a96b0e' stroke-width='1.4' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Same design tokens as hep-genesis-releases ("fog and brass"). */
+:root {
+  --bg0: #e1dfd8; --bg1: #eae8e1; --bg2: #f2f0ea; --bg3: #d3d0c7;
+  --line: #c2bfb5; --line-soft: #d2cfc6;
+  --text: #26292e; --text-dim: #5d6570; --text-faint: #8b919b;
+  --accent: #a96b0e; --accent-soft: rgba(169, 107, 14, 0.12); --accent-text: #8a5709;
+  --ok: #1e8a5c; --blue: #2f5f8a; --violet: #6a4c93; --rose: #9a3d4a;
+  --paper: #fdfcf9;
+  --shadow: 0 1px 2px rgba(38, 41, 46, .06), 0 4px 14px rgba(38, 41, 46, .05);
+  --shadow-lg: 0 2px 4px rgba(38, 41, 46, .05), 0 18px 48px rgba(38, 41, 46, .12);
+  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-serif: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+  --radius: 10px; --radius-sm: 6px; --wrap: 1080px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font-family: var(--font-ui); font-size: 15.5px; line-height: 1.6; color: var(--text); background: var(--bg0); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code, pre, kbd { font-family: var(--font-mono); }
+p code, li code, td code { font-size: .86em; background: var(--bg2); border: 1px solid var(--line-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .001s !important; } }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 24px; }
+@media (max-width: 480px) { .wrap { padding-inline: 16px; } }
+
+/* top bar */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: rgba(225, 223, 216, .86); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line-soft); }
+.topbar .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; letter-spacing: -.005em; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 26px; height: 26px; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { color: var(--text-dim); font-size: 14px; padding: 6px 11px; border-radius: var(--radius-sm); }
+.nav a:hover { background: var(--bg3); color: var(--text); text-decoration: none; }
+.nav a.cta { color: var(--accent-text); background: var(--accent-soft); font-weight: 500; }
+@media (max-width: 760px) { .nav a:not(.cta) { display: none; } }
+
+/* hero */
+.hero { padding-block: 72px 48px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--text-dim); border: 1px solid var(--line); background: var(--bg1); padding: 4px 10px; border-radius: 999px; }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(34px, 5.2vw, 54px); line-height: 1.08; letter-spacing: -.012em; margin: 22px 0 18px; max-width: 22em; }
+h1 em { font-style: italic; color: var(--accent-text); }
+.lede { font-size: 18px; color: var(--text-dim); max-width: 62ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 500; padding: 11px 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg2); color: var(--text); cursor: pointer; transition: background .15s, border-color .15s; }
+.btn:hover { text-decoration: none; background: var(--paper); border-color: var(--text-faint); }
+.btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 18px rgba(169,107,14,.22); }
+.btn.primary:hover { background: #955e0b; border-color: #955e0b; }
+.stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; }
+.stat b { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 30px; line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--text-faint); font-family: var(--font-mono); }
+
+/* sections */
+section { padding: 80px 0; border-top: 1px solid var(--line-soft); }
+.kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--accent-text); text-transform: uppercase; }
+h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.01em; margin: 10px 0 14px; }
+h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; letter-spacing: -.003em; }
+.sub { color: var(--text-dim); max-width: 64ch; font-size: 16.5px; }
+.head { margin-bottom: 32px; }
+.grid { display: grid; gap: 16px; }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
+.grid > * { min-width: 0; }
+.card { background: var(--bg1); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.card p { color: var(--text-dim); font-size: 14.5px; }
+.card .ic { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); margin-bottom: 14px; }
+.card .ic svg { width: 18px; height: 18px; }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 22px; }
+.fgroup { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fgroup .lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); margin-right: 2px; }
+.chip { font: 500 13px var(--font-ui); color: var(--text-dim); background: var(--bg1); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--text-faint); color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg2); border-color: var(--text); }
+.search { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--text); min-width: 0; width: 220px; max-width: 100%; }
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); margin-left: auto; }
+
+/* server cards */
+.srv { display: flex; flex-direction: column; gap: 10px; }
+.srv .top { display: flex; flex-direction: column; gap: 2px; }
+.srv h3 { font-size: 17px; margin: 0; }
+.srv .slug { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); overflow-wrap: anywhere; }
+.srv .desc { flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); color: var(--text-dim); white-space: nowrap; background: var(--bg2); }
+.tag.data { color: var(--blue); border-color: rgba(47,95,138,.35); background: rgba(47,95,138,.07); }
+.tag.analysis { color: var(--violet); border-color: rgba(106,76,147,.35); background: rgba(106,76,147,.07); }
+.tag.trial { color: var(--rose); border-color: rgba(154,61,74,.35); background: rgba(154,61,74,.07); }
+.tag.tutorial { color: var(--text); border-color: var(--text-faint); }
+.tag.hpc { color: var(--accent-text); border-color: rgba(169,107,14,.4); background: var(--accent-soft); }
+.tag.hosted { color: var(--ok); border-color: rgba(30,138,92,.35); background: rgba(30,138,92,.07); }
+.srv .meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
+.srv .links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.srv .links button { font: 500 14px var(--font-ui); color: var(--accent-text); background: none; border: 0; padding: 0; cursor: pointer; }
+.srv .links button:hover { text-decoration: underline; text-underline-offset: 3px; }
+details.more summary { cursor: pointer; font-size: 13px; color: var(--text-dim); }
+details.more ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-dim); }
+details.more li code { font-size: 11.5px; }
+.empty { color: var(--text-faint); font-size: 14px; padding: 20px 0; }
+
+/* note */
+.note { margin-top: 16px; display: flex; gap: 14px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line-soft); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 16px 18px; font-size: 14.5px; color: var(--text-dim); }
+.note strong { color: var(--text); font-weight: 600; }
+.note > div { min-width: 0; flex: 1; }
+.note .ic { flex-shrink: 0; width: 22px; height: 22px; color: var(--accent-text); margin-top: 1px; }
+
+/* code */
+.code { position: relative; margin-top: 12px; background: #2a2c30; color: #e6e3da; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.65; }
+.code pre { padding: 14px 16px; overflow-x: auto; }
+.code .c { color: #8f959e; }
+.code .p { color: #d9a24a; user-select: none; }
+.copy { position: absolute; top: 8px; right: 8px; font: 500 11px var(--font-ui); color: #bdb9ae; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 5px; padding: 3px 8px; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.code:hover .copy, .copy:focus-visible { opacity: 1; }
+@media (hover: none) { .copy { opacity: 1; } }
+
+/* connect */
+.pickers { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 18px; }
+.pickers label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); display: flex; gap: 10px; align-items: center; }
+select { font: 500 14px var(--font-ui); color: var(--text); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 10px; max-width: 100%; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--bg1); }
+.seg button { font: 500 13px var(--font-ui); color: var(--text-dim); background: none; border: 0; padding: 5px 12px; border-radius: 6px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg2); }
+.seg button:disabled { opacity: .4; cursor: not-allowed; }
+.tabs { display: flex; border: 1px solid var(--line); border-radius: 9px; padding: 3px; background: var(--bg1); gap: 2px; margin-bottom: 22px; flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.tabs button { font: 500 14px var(--font-ui); color: var(--text-dim); background: none; border: 0; padding: 7px 14px; border-radius: 6px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--text); color: var(--bg2); }
+.steps { display: grid; gap: 0; counter-reset: s; }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
+.step:last-child { border-bottom: 0; }
+.step::before { counter-increment: s; content: counter(s); width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg2); display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--accent-text); }
+.step > div { min-width: 0; }
+.step p { color: var(--text-dim); font-size: 14.5px; }
+.path { font-family: var(--font-mono); font-size: 12.5px; color: var(--text); background: var(--bg2); border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 6px; overflow-wrap: anywhere; }
+
+/* hpc flow */
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 8px; }
+.flow .st { position: relative; padding: 18px 16px 18px 0; }
+.flow .st::before { content: ''; position: absolute; top: 26px; left: 18px; right: 0; height: 1px; background: var(--line); }
+.flow .st:last-child::before { display: none; }
+.flow .dotn { position: relative; z-index: 1; width: 18px; height: 18px; border-radius: 50%; background: var(--bg0); border: 2px solid var(--accent); margin: 0 0 14px 0; }
+.flow .st:last-child .dotn { background: var(--accent); }
+.flow h3 { font-size: 14.5px; }
+.flow p { font-size: 13.5px; color: var(--text-dim); }
+@media (max-width: 760px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow .st { padding: 0 0 18px 34px; }
+  .flow .st::before { top: 18px; bottom: 0; left: 8px; right: auto; width: 1px; height: auto; }
+  .flow .dotn { position: absolute; left: 0; top: 0; }
+}
+.tree { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; white-space: pre; overflow-x: auto; color: var(--text); background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 16px 18px; }
+.tree .c { color: var(--text-faint); }
+
+footer { border-top: 1px solid var(--line-soft); padding: 40px 0 56px; color: var(--text-faint); font-size: 13.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: flex-start; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 24 24" fill="none">
+      <circle cx="16.5" cy="7.5" r="3.4" fill="#a96b0e"/>
+      <path d="M14 10.5 3.5 20.5M15.5 12.5 8 19.5M12.5 9.5 6 14.5" stroke="#a96b0e" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+    </symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.25h.01M8 16.75h.01" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-hpc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V9l4-3v14M10 20V4l5 3v13M17 20v-9l3 2v7M2.5 20h19"/></symbol>
+    <symbol id="i-skill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3.5h9l3 3v14H6z" stroke-linejoin="round"/><path d="M9 11h6M9 14.5h6M9 7.5h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.5 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.5-3.6-8.5S9.5 6.1 12 3.5Z"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.4h.01"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg>HEP-KE MCP Servers</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#servers">Servers</a>
+      <a href="#connect">Connect</a>
+      <a href="#hpc">HPC</a>
+      <a href="#build">Build your own</a>
+      <a class="cta" href="#servers">Browse</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow"><span class="dot"></span><span>Open library · __N_SERVERS__ servers</span></span>
+    <h1>Physics and cosmology tools for agents, <em>served over MCP</em>.</h1>
+    <p class="lede">Public datasets, analysis codes and emulators, wrapped as Model Context Protocol servers. Each server ships its own skills, runs in its own environment, and can send heavy work to DOE supercomputers. Use them from hep-genesis-agent, Claude, Codex, ChatGPT or Antigravity.</p>
+    <div class="actions">
+      <a class="btn primary" href="#servers"><svg><use href="#i-server"/></svg><span>Browse servers</span></a>
+      <a class="btn" href="#connect">Connect a client</a>
+    </div>
+    <div class="stats" aria-label="Library at a glance">
+      <div class="stat"><b>__N_SERVERS__</b><span>servers</span></div>
+      <div class="stat"><b>__N_TOOLS__</b><span>tools</span></div>
+      <div class="stat"><b>__N_SKILLS__</b><span>skills</span></div>
+      <div class="stat"><b>__N_HPC__</b><span>HPC-ready</span></div>
+      <div class="stat"><b>__N_HOSTED__</b><span>hosted endpoints</span></div>
+    </div>
+  </div>
+
+  <section id="servers">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Library</div>
+        <h2>Servers</h2>
+        <p class="sub">Filter by what a server is for and which science it covers. <em>Trial</em> servers are research prototypes: check their outputs before you rely on them.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter servers">
+        <div class="fgroup" data-group="category"><span class="lbl">Type</span>
+          <button class="chip" type="button" data-tag="data" aria-pressed="false">Data</button>
+          <button class="chip" type="button" data-tag="analysis" aria-pressed="false">Analysis</button>
+          <button class="chip" type="button" data-tag="trial" aria-pressed="false">Trial</button>
+          <button class="chip" type="button" data-tag="tutorial" aria-pressed="false">Tutorial</button>
+        </div>
+        <div class="fgroup" data-group="domain"><span class="lbl">Field</span>
+          <button class="chip" type="button" data-tag="cosmology" aria-pressed="false">Cosmology</button>
+          <button class="chip" type="button" data-tag="physics" aria-pressed="false">Physics</button>
+        </div>
+        <div class="fgroup" data-group="access"><span class="lbl">Runs</span>
+          <button class="chip" type="button" data-tag="hpc" aria-pressed="false">HPC</button>
+          <button class="chip" type="button" data-tag="hosted" aria-pressed="false">Hosted</button>
+        </div>
+        <input class="search" type="search" placeholder="Search servers" aria-label="Search servers">
+        <span class="count" id="count"></span>
+      </div>
+      <div class="grid g3" id="cards"></div>
+      <p class="empty" id="empty" hidden>No server matches these filters.</p>
+    </div>
+  </section>
+
+  <section id="connect">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Install</div>
+        <h2>Connect a client</h2>
+        <p class="sub">Pick a server and a client. A local server runs on your machine in its own environment. A hosted server needs no install.</p>
+      </div>
+      <div class="pickers">
+        <label>Server <select id="pick-server" aria-label="Server"></select></label>
+        <label>Run <span class="seg" role="group" aria-label="Local or hosted">
+          <button type="button" data-mode="local" aria-pressed="true">Local</button>
+          <button type="button" data-mode="hosted" aria-pressed="false">Hosted</button>
+        </span></label>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Client" id="client-tabs"></div>
+      <div class="card" style="padding:8px 22px">
+        <div class="steps" id="connect-steps"></div>
+      </div>
+      <div class="note"><svg class="ic"><use href="#i-skill"/></svg><div><strong>First prompt.</strong> Ask the agent to “list the skills of this server and run its tour”. Every server has a <code>list_&lt;prefix&gt;_skills</code> tool and a tour skill, and prompt-capable clients also show the skills as prompts.</div></div>
+    </div>
+  </section>
+
+  <section id="hpc">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Facility compute</div>
+        <h2>Heavy tools on DOE supercomputers</h2>
+        <p class="sub">Servers marked HPC can run their heavy kernels on ALCF Polaris or NERSC Perlmutter through IRI and Globus. Every HPC server has the same four dispatch tools, so one client setup works for all of them. The servers never hold credentials.</p>
+      </div>
+      <div class="flow">
+        <div class="st"><div class="dotn"></div><h3>Export</h3><p><code>export_dispatch_pack</code> hands the client the kernels and their pip requirements.</p></div>
+        <div class="st"><div class="dotn"></div><h3>Stage</h3><p>The client's hep-genesis harness copies the pack to the facility over Globus.</p></div>
+        <div class="st"><div class="dotn"></div><h3>Submit</h3><p>The job runs on a compute node through the IRI API. There is no SSH and no batch script.</p></div>
+        <div class="st"><div class="dotn"></div><h3>Results</h3><p>The output files come back to your project, the same as from a local run.</p></div>
+      </div>
+      <div class="grid g2" style="margin-top:28px">
+        <div class="card"><div class="ic"><svg><use href="#i-globe"/></svg></div><h3>Hosted servers: client-side dispatch</h3><p>The client owns the facility tokens, project and workdir. Run the server's <code>hpc-dispatch-handoff</code> skill to see its kernels and their sizes.</p></div>
+        <div class="card"><div class="ic"><svg><use href="#i-hpc"/></svg></div><h3>Your own machine: server-side dispatch</h3><p>Call <code>auth_status</code>, then <code>set_dispatch("polaris")</code> or <code>set_dispatch("perlmutter")</code>. Heavy tools then run on the facility, and <code>set_dispatch("local")</code> switches back.</p></div>
+      </div>
+      <p class="sub" style="margin-top:22px;font-size:14.5px">Facility sign-in is described on the <a href="https://hep-ke.github.io/hep-genesis-releases/#cli">hep-genesis-agent page</a>.</p>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">One standard</div>
+        <h2>Build your own server</h2>
+        <p class="sub">Every server in this library has the same layout, wrapper, tests and CI, so if you know one, you know all of them. Start from the tutorial starter and add your own science code.</p>
+      </div>
+      <div class="grid g2">
+        <div>
+<div class="tree"><span class="c"># every server</span>
+pyproject.toml      <span class="c">[tool.mcp-server] prefix, port, hpc, tags</span>
+uv.lock  run_server.sh  .mcp.json
+mcp_server/         <span class="c">generic wrapper (+ dispatch.py if hpc)</span>
+  INSTRUCTIONS.md   <span class="c">what the agent is told</span>
+tools/              <span class="c">your science code, one family per folder</span>
+  meta/             <span class="c">list_&lt;p&gt;_skills, load_&lt;p&gt;_skill</span>
+skills/*.md         <span class="c">&lt;p&gt;-tour + recipes (+ hpc handoff)</span>
+tests/              <span class="c">contract + smoke + science tests</span>
+.github/workflows/ci.yml</div>
+        </div>
+        <div class="grid" style="gap:12px">
+          <div class="card" style="padding:18px"><h3>Server-side skills</h3><p>Skills are Markdown recipes that sit next to the tools. The agent can load them as tools in any client, or as MCP prompts in clients that show prompts.</p></div>
+          <div class="card" style="padding:18px"><h3>Its own environment</h3><p><code>uv sync</code> builds the server's own <code>.venv</code> from a committed lock file. The launcher always uses that environment.</p></div>
+          <div class="card" style="padding:18px"><h3>Tested the same way</h3><p>On every push, CI runs a lint, a shared contract test, the science tests and a live stdio smoke test. A weekly job also checks the public data downloads.</p></div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/HEP-KE/science-mcp-server-starter"><svg><use href="#i-code"/></svg><span>Start from the template</span></a>
+        <a class="btn" href="https://github.com/HEP-KE/hep-mcp-servers/blob/main/_standard/STANDARD.md">Read the standard</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top" style="font-size:14px"><svg style="width:20px;height:20px"><use href="#logo"/></svg>HEP-KE MCP Servers</a>
+      <p style="margin-top:8px;max-width:56ch">Built by <a href="https://github.com/HEP-KE">HEP-KE</a>. Each server has its own license and maintainers. Generated from <code>catalog.json</code> on __BUILD_DATE__.</p>
+    </div>
+    <div class="links">
+      <a href="https://hep-ke.github.io/hep-genesis-releases/">hep-genesis-agent</a>
+      <a href="https://github.com/HEP-KE">HEP-KE on GitHub</a>
+      <a href="servers.json">servers.json</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+var SERVERS = /*__DATA__*/[];
+(function () {
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function gh(repo) { return 'https://github.com/' + repo; }
+
+  /* ------------------------------------------------------------ cards */
+  var cards = document.getElementById('cards');
+  var CAT = ['data', 'analysis', 'trial', 'tutorial'];
+  function tagsOf(s) {
+    var t = (s.tags || []).slice();
+    if (s.hpc) t.push('hpc');
+    if (s.hosted_url) t.push('hosted');
+    return t;
+  }
+  function tagLabel(t) { return t === 'hpc' ? 'HPC' : t; }
+  SERVERS.forEach(function (s) {
+    var el = document.createElement('article');
+    el.className = 'card srv';
+    el.dataset.tags = tagsOf(s).join(' ');
+    el.dataset.text = [s.title, s.id, s.description, (s.tags || []).join(' '), (s.tools || []).join(' ')].join(' ').toLowerCase();
+    var tags = tagsOf(s).map(function (t) { return '<span class="tag ' + esc(t) + '">' + esc(tagLabel(t)) + '</span>'; }).join('');
+    var meta = [];
+    if (s.tools && s.tools.length) meta.push(s.tools.length + ' tools');
+    if (s.skills && s.skills.length) meta.push(s.skills.length + ' skills');
+    if (s.kind === 'library') meta.push('python library');
+    if (s.maintainer && s.maintainer !== 'nesar') meta.push('maintained by ' + s.maintainer);
+    var links = [];
+    if (s.repo) links.push('<a href="' + gh(s.repo) + '">Repository</a>');
+    if (s.kind !== 'library') links.push('<button type="button" data-connect="' + esc(s.id) + '">Connect</button>');
+    if (s.hosted_url) links.push('<a href="#connect" data-connect-hosted="' + esc(s.id) + '">Hosted endpoint</a>');
+    var more = '';
+    var nsk = (s.skills || []).length, ntl = (s.tools || []).length;
+    if (nsk || ntl) {
+      more = '<details class="more"><summary>' + (nsk ? 'Skills and tools' : 'Tools') + '</summary>' +
+        (nsk ? '<ul>' + s.skills.map(function (k) { return '<li><code>' + esc(k) + '</code></li>'; }).join('') + '</ul>' : '') +
+        (s.tools && s.tools.length ? '<p style="font-size:12.5px;margin-top:8px">' + s.tools.map(function (k) { return '<code>' + esc(k) + '</code>'; }).join(' ') + '</p>' : '') +
+        '</details>';
+    }
+    el.innerHTML =
+      '<div class="top"><h3>' + esc(s.title) + '</h3><span class="slug">' + esc(s.dir || s.id) + '</span></div>' +
+      '<div class="tags">' + tags + '</div>' +
+      '<p class="desc">' + esc(s.description || '') + '</p>' +
+      (meta.length ? '<div class="meta">' + esc(meta.join(' · ')) + '</div>' : '') + more +
+      '<div class="links">' + links.join('') + '</div>';
+    cards.appendChild(el);
+  });
+
+  /* ---------------------------------------------------------- filters */
+  var chips = document.querySelectorAll('.chip');
+  var search = document.querySelector('.search');
+  function applyFilters() {
+    var active = {};
+    chips.forEach(function (c) {
+      if (c.getAttribute('aria-pressed') === 'true') {
+        var g = c.parentNode.dataset.group; (active[g] = active[g] || []).push(c.dataset.tag);
+      }
+    });
+    var q = search.value.trim().toLowerCase();
+    var n = 0;
+    cards.querySelectorAll('.srv').forEach(function (el) {
+      var t = el.dataset.tags.split(' ');
+      var ok = Object.keys(active).every(function (g) { return active[g].some(function (x) { return t.indexOf(x) >= 0; }); });
+      if (q) ok = ok && el.dataset.text.indexOf(q) >= 0;
+      el.hidden = !ok; n += ok;
+    });
+    document.getElementById('count').textContent = n + ' of ' + SERVERS.length;
+    document.getElementById('empty').hidden = n > 0;
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); applyFilters(); }); });
+  search.addEventListener('input', applyFilters);
+  applyFilters();
+
+  /* ---------------------------------------------------------- connect */
+  var CLIENTS = [
+    ['hep-genesis', 'hep-genesis-agent'], ['claude-code', 'Claude Code'], ['claude-desktop', 'Claude Desktop'],
+    ['claude-science', 'Claude Science'], ['codex', 'Codex'], ['chatgpt', 'ChatGPT'], ['antigravity', 'Antigravity']
+  ];
+  var state = { server: null, mode: 'local', client: 'hep-genesis' };
+  var connectable = SERVERS.filter(function (s) { return s.kind !== 'library' && (s.dir && s.repo || s.hosted_url); });
+  var pick = document.getElementById('pick-server');
+  connectable.forEach(function (s) { var o = document.createElement('option'); o.value = s.id; o.textContent = s.title + ' (' + s.id + ')'; pick.appendChild(o); });
+  state.server = connectable[0] && connectable[0].id;
+  var tabsEl = document.getElementById('client-tabs');
+  CLIENTS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.client = c[0]; b.textContent = c[1];
+    b.addEventListener('click', function () { state.client = c[0]; render(); });
+    tabsEl.appendChild(b);
+  });
+  var segs = document.querySelectorAll('.seg button');
+  segs.forEach(function (b) { b.addEventListener('click', function () { if (!b.disabled) { state.mode = b.dataset.mode; render(); } }); });
+  pick.addEventListener('change', function () { state.server = pick.value; render(); });
+
+  function code(lines) {
+    return '<div class="code"><button class="copy" type="button">Copy</button><pre>' + lines + '</pre></div>';
+  }
+  function cmd(s) { return '<span class="p">$ </span>' + esc(s); }
+  function cm(s) { return '<span class="c">' + esc(s) + '</span>'; }
+  function step(title, body) { return '<div class="step"><div><h3>' + title + '</h3>' + body + '</div></div>'; }
+
+  function steps(s, mode, client) {
+    var name = s.prefix || s.id.replace(/-/g, '_');
+    var dir = s.dir, local = mode === 'local';
+    var launcher = '~/mcp-servers/' + dir + '/run_server.sh';
+    var abs = '/Users/you/mcp-servers/' + dir + '/run_server.sh';
+    var url = s.hosted_url;
+    var out = [];
+    if (local) {
+      out.push(step('Install the server', '<p>Clone it and build its own environment with <a href="https://docs.astral.sh/uv/">uv</a>. Nothing is installed globally.</p>' +
+        code(cmd('mkdir -p ~/mcp-servers && cd ~/mcp-servers') + '\n' + cmd('git clone ' + gh(s.repo) + '.git ' + dir) + '\n' + cmd('cd ' + dir + ' && uv sync'))));
+    }
+    var portLine = local ? '<p>Start the server as an HTTP endpoint on your machine. It listens on <code>http://127.0.0.1:' + (s.port || 8000) + '/mcp</code>.</p>' +
+      code(cmd('~/mcp-servers/' + dir + '/run_server.sh --transport streamable-http --port ' + (s.port || 8000))) : '';
+    var tunnel = '<p>This client only reaches servers on the public internet over HTTPS. Use the hosted endpoint, or put the local endpoint behind an HTTPS tunnel that you control.</p>';
+    if (client === 'hep-genesis') {
+      out.push(step('Add it to the agent', local
+        ? '<p>CLI: pass the launcher with <code>--servers</code>, which you can repeat. Desktop app: open <em>Servers</em>, choose <em>Add</em>, and give the same command.</p>' +
+          code(cmd('hep-genesis-agent "list the ' + name + ' skills and run the tour" \\') + '\n    --servers command:' + esc(launcher))
+        : '<p>CLI: pass the endpoint with <code>--servers</code>. Desktop app: open <em>Servers</em>, choose <em>Add</em>, and paste the URL.</p>' +
+          code(cmd('hep-genesis-agent "list the ' + name + ' skills and run the tour" \\') + '\n    --servers ' + esc(name + '=' + url))));
+      if (s.hpc) out.push(step('Optional: run heavy tools on HPC', '<p>Sign in to a facility first, as described in the <a href="https://hep-ke.github.io/hep-genesis-releases/#cli">hep-genesis-agent docs</a>. Then ask the agent to use the server\'s <code>hpc-dispatch-handoff</code> skill.</p>'));
+    } else if (client === 'claude-code') {
+      out.push(step('Register the server', local
+        ? '<p>Run this once. Add <code>--scope user</code> to make the server available in every project.</p>' + code(cmd('claude mcp add ' + name + ' -- ' + launcher))
+        : code(cmd('claude mcp add --transport http ' + name + ' ' + url))));
+      out.push(step('Check it', code(cmd('claude mcp list'))));
+    } else if (client === 'claude-desktop') {
+      out.push(step(local ? 'Edit the config file' : 'Add a custom connector', local
+        ? '<p>Open <em>Settings</em>, then <em>Developer</em>, then <em>Edit Config</em>. On macOS the file is <span class="path">~/Library/Application Support/Claude/claude_desktop_config.json</span>. Use an absolute path.</p>' +
+          code(esc(JSON.stringify({ mcpServers: (function () { var o = {}; o[name] = { command: abs, args: ['--transport', 'stdio'] }; return o; })() }, null, 2)))
+        : '<p>Open <em>Settings</em>, then <em>Connectors</em>, then <em>Add custom connector</em>. Paste the URL below.</p>' + code(esc(url))));
+      out.push(step('Restart Claude Desktop', '<p>The server\'s tools appear in the tools menu. Its skills appear as prompts.</p>'));
+    } else if (client === 'claude-science') {
+      if (local) out.push(step('Expose it over HTTP', portLine + tunnel));
+      out.push(step('Add a connector', '<p>Open <em>Settings</em>, then <em>Connectors</em>, and add the server\'s URL' + (local ? ' (your tunnel address ending in <code>/mcp</code>)' : '') + '.</p>' + (local ? '' : code(esc(url)))));
+      out.push(step('Call it from the REPL', '<p>Claude Science calls connected servers from its REPL.</p>' +
+        code(esc('host.mcp("' + name + '", "list_' + name + '_skills")'))));
+    } else if (client === 'codex') {
+      out.push(step('Register the server', local
+        ? code(cmd('codex mcp add ' + name + ' -- ' + launcher))
+        : code(cmd('codex mcp add ' + name + ' --url ' + url))));
+      out.push(step('Or edit the config', '<p>The command above writes this entry to <span class="path">~/.codex/config.toml</span>.</p>' +
+        code(esc('[mcp_servers.' + name + ']\n' + (local ? 'command = "' + abs + '"\nargs = ["--transport", "stdio"]' : 'url = "' + url + '"')))));
+    } else if (client === 'chatgpt') {
+      if (local) out.push(step('Expose it over HTTP', portLine + tunnel));
+      out.push(step('Turn on developer mode', '<p>Open <em>Settings</em>, then <em>Apps &amp; Connectors</em>, then <em>Advanced settings</em>, and turn on <em>Developer mode</em>.</p>'));
+      out.push(step('Create the connector', '<p>Choose <em>Create</em> and paste the MCP server URL' + (local ? ' (your tunnel address ending in <code>/mcp</code>)' : '') + '. Then enable it in a chat from the tools menu.</p>' + (local ? '' : code(esc(url)))));
+    } else if (client === 'antigravity') {
+      out.push(step('Open the MCP config', '<p>In the agent panel, choose <em>…</em>, then <em>MCP Servers</em>, then <em>Manage MCP Servers</em>, then <em>View raw config</em>. The global file is <span class="path">~/.gemini/config/mcp_config.json</span>. A workspace can use <span class="path">.agents/mcp_config.json</span> instead.</p>'));
+      out.push(step('Add the server', code(esc(JSON.stringify({ mcpServers: (function () { var o = {}; o[name] = local ? { command: abs, args: ['--transport', 'stdio'] } : { serverUrl: url }; return o; })() }, null, 2)))));
+    }
+    return out.join('');
+  }
+
+  function render() {
+    var s = connectable.filter(function (x) { return x.id === state.server; })[0];
+    if (!s) return;
+    pick.value = s.id;
+    var canLocal = !!(s.dir && s.repo), canHosted = !!s.hosted_url;
+    if (state.mode === 'hosted' && !canHosted) state.mode = 'local';
+    if (state.mode === 'local' && !canLocal) state.mode = 'hosted';
+    segs.forEach(function (b) {
+      b.disabled = b.dataset.mode === 'hosted' ? !canHosted : !canLocal;
+      b.setAttribute('aria-pressed', b.dataset.mode === state.mode);
+    });
+    tabsEl.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.client === state.client); });
+    document.getElementById('connect-steps').innerHTML = steps(s, state.mode, state.client);
+    bindCopy();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-connect],[data-connect-hosted]');
+    if (!b) return;
+    e.preventDefault();
+    state.server = b.dataset.connect || b.dataset.connectHosted;
+    state.mode = b.dataset.connectHosted ? 'hosted' : 'local';
+    render();
+    document.getElementById('connect').scrollIntoView();
+  });
+
+  function bindCopy() {
+    document.querySelectorAll('.copy').forEach(function (b) {
+      if (b.dataset.bound) return; b.dataset.bound = '1';
+      b.addEventListener('click', function () {
+        var pre = b.parentNode.querySelector('pre').cloneNode(true);
+        pre.querySelectorAll('.p,.c').forEach(function (p) { p.remove(); });
+        var txt = pre.textContent.replace(/^\n+/, '');
+        var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+        try { navigator.clipboard.writeText(txt).then(done, function () {}); } catch (err) {}
+      });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

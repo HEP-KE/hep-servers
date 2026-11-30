@@ -1,0 +1,21 @@
+# Server checkouts are separate git repositories
+/bbn-mcp-server/
+/clusters-mcp-server/
+/cmb-data-mcp-server/
+/cosmic_emulator_server/
+/desc-mcp-containers/
+/desc-mcp-server/
+/gaia-mcp-server/
+/galaxy-surveys-mcp-server/
+/inelastic-dm-server/
+/lattice-mcp-server/
+/mcp-server-toolkit/
+/science-mcp-server-starter/
+/sld-mcp/
+/sn-mcp-server/
+/spectra-mcp-server/
+/sterile-nu-bbn-server/
+/weak-lensing-mcp-server/
+__pycache__/
+.DS_Store
+.claude/
