@@ -3,8 +3,8 @@
     "id": "cmb-data",
     "title": "CMB data",
     "description": "Public CMB data: Planck PR3 component-separated maps, Planck/ACT/SPT bandpowers + lensing, published chains (comparison only)",
-    "dir": "cmb-data-mcp-server",
-    "repo": "HEP-KE/cmb-data-mcp-server",
+    "dir": "cmb-data-server",
+    "repo": "HEP-KE/cmb-data-server",
     "tags": [
       "data",
       "cosmology"
@@ -48,8 +48,8 @@
     "id": "gaia",
     "title": "Gaia stars",
     "description": "The Gaia DR2 solar neighbourhood: archive query (or bundled 100 pc snapshot), Babusiaux+18 quality cuts, HR diagrams, kinematics, Hyades, white dwarfs and the stellar luminosity function.",
-    "dir": "gaia-mcp-server",
-    "repo": "HEP-KE/gaia-mcp-server",
+    "dir": "gaia-data-server",
+    "repo": "HEP-KE/gaia-data-server",
     "tags": [
       "data",
       "cosmology"
@@ -92,8 +92,8 @@
     "id": "clusters",
     "title": "Galaxy clusters",
     "description": "Galaxy-cluster catalogues (Planck PSZ2, SPT-SZ/SPTpol/SPT-3G, ACT DR6, eROSITA eRASS1): harmonised fetch, M500-z and sky plots, crossmatch, mass calibration, LCDM count predictions",
-    "dir": "clusters-mcp-server",
-    "repo": "HEP-KE/clusters-mcp-server",
+    "dir": "galaxy-cluster-data-server",
+    "repo": "HEP-KE/galaxy-cluster-data-server",
     "tags": [
       "data",
       "cosmology"
@@ -139,8 +139,8 @@
     "id": "galaxy-surveys",
     "title": "Galaxy surveys",
     "description": "Spectroscopic galaxy surveys: BAO/RSD compilations (DESI DR2/DR1, eBOSS DR16, BOSS DR12, 6dFGS, SDSS MGS) and DES Y6 angular BAO with fits and plots, plus SDSS SkyServer, GSWLC-A2 and Euclid DR1 (incl. ECLIPSE strong lenses) galaxy-catalog tools.",
-    "dir": "galaxy-surveys-mcp-server",
-    "repo": "HEP-KE/galaxy-surveys-mcp-server",
+    "dir": "galaxy-survey-data-server",
+    "repo": "HEP-KE/galaxy-survey-data-server",
     "tags": [
       "data",
       "cosmology"
@@ -198,8 +198,8 @@
     "id": "sn",
     "title": "Type Ia supernovae",
     "description": "Type Ia supernova cosmology: Pantheon+, DES-SN5YR and Union3 Hubble diagrams, full-covariance LCDM/wCDM/w0waCDM fits, contours and sample comparisons.",
-    "dir": "sn-mcp-server",
-    "repo": "HEP-KE/sn-mcp-server",
+    "dir": "supernova-data-server",
+    "repo": "HEP-KE/supernova-data-server",
     "tags": [
       "data",
       "cosmology"
@@ -243,8 +243,8 @@
     "id": "weak-lensing",
     "title": "Weak lensing",
     "description": "Public weak-lensing data (KiDS-1000 shear catalogue subsets; data vectors; published chains for comparison): DES Y3 (Y6 pending), KiDS-1000, KiDS-Legacy, HSC Y3 cosmic shear / 3x2pt data vectors, n(z), covariances and chains",
-    "dir": "weak-lensing-mcp-server",
-    "repo": "HEP-KE/weak-lensing-mcp-server",
+    "dir": "weak-lensing-data-server",
+    "repo": "HEP-KE/weak-lensing-data-server",
     "tags": [
       "data",
       "cosmology"
@@ -304,7 +304,6 @@
     "id": "sld",
     "title": "SLD data",
     "description": "Public SLD e+e- Z-pole data (1996-1998, polarized beams) in parquet: event selection with cutflows, A_LR and leptonic asymmetries, event shapes and weak-mixing summaries. Built on the SLD Resurrection analysis code (arXiv:2606.00224).",
-    "dir": "sld-mcp",
     "repo": "HEP-KE/sld-mcp",
     "tags": [
       "data",
@@ -348,8 +347,8 @@
     "id": "bbn",
     "title": "Big Bang nucleosynthesis",
     "description": "Big Bang Nucleosynthesis (PRyMordial): light-element abundances vs baryon density, Delta N_eff and neutron lifetime, BBN/CMB concordance fits and HPC-dispatchable Omega_b h^2 x Delta N_eff grids.",
-    "dir": "bbn-mcp-server",
-    "repo": "nesar/bbn-mcp-server",
+    "dir": "bbn-server",
+    "repo": "nesar/bbn-server",
     "tags": [
       "analysis",
       "trial",
@@ -386,8 +385,8 @@
     "id": "cosmic",
     "title": "Cosmic emulators",
     "description": "Cosmological emulators: P(k), modified gravity, CMB, LSS, baryons, halos, IGM.",
-    "dir": "cosmic_emulator_server",
-    "repo": "HEP-KE/cosmic_emulator_server",
+    "dir": "cosmo-emulator-server",
+    "repo": "HEP-KE/cosmo-emulator-server",
     "tags": [
       "analysis",
       "cosmology"
@@ -525,8 +524,8 @@
     "id": "spectra",
     "title": "Galaxy spectra",
     "description": "Linear matter power spectra: CLASS P(k) for LCDM, massive-neutrino and wCDM cosmologies compared with the eBOSS DR14 Lyman-alpha forest data.",
-    "dir": "spectra-mcp-server",
-    "repo": "HEP-KE/spectra-mcp-server",
+    "dir": "power-spectrum-server",
+    "repo": "HEP-KE/power-spectrum-server",
     "tags": [
       "analysis",
       "cosmology"
@@ -595,8 +594,8 @@
     "id": "lattice",
     "title": "Lattice QCD",
     "description": "Lattice QCD thermodynamics tools (AnalysisToolbox): HotQCD equation of state, hadron resonance gas, HRG baryon cumulants and the running strong coupling.",
-    "dir": "lattice-mcp-server",
-    "repo": "nesar/lattice-mcp-server",
+    "dir": "lattice-qcd-server",
+    "repo": "nesar/lattice-qcd-server",
     "tags": [
       "analysis",
       "physics"
@@ -666,8 +665,8 @@
     "id": "toolkit",
     "title": "MCP server toolkit",
     "description": "Python library with shared scaffolding for science MCP servers: ArtifactResult, tool discovery from pyproject, a CLI and hosted-output publishing. Compare with the server standard in its README.",
-    "dir": "mcp-server-toolkit",
-    "repo": "HEP-KE/mcp-server-toolkit",
+    "dir": "server-toolkit",
+    "repo": "HEP-KE/server-toolkit",
     "tags": [
       "tutorial"
     ],
@@ -679,8 +678,8 @@
     "id": "starter",
     "title": "Science MCP server starter",
     "description": "Minimal MCP server starter that exposes science package functions as tools (HEP-KE MCP server standard tutorial).",
-    "dir": "science-mcp-server-starter",
-    "repo": "HEP-KE/science-mcp-server-starter",
+    "dir": "science-starter-server",
+    "repo": "HEP-KE/science-starter-server",
     "tags": [
       "tutorial"
     ],

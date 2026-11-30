@@ -97,9 +97,9 @@
     },
     {
       "id": "cosmic",
-      "dir": "cosmic_emulator_server",
+      "dir": "cosmo-emulator-server",
       "title": "Cosmic emulators",
-      "repo": "HEP-KE/cosmic_emulator_server",
+      "repo": "HEP-KE/cosmo-emulator-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -152,9 +152,9 @@
     },
     {
       "id": "spectra",
-      "dir": "spectra-mcp-server",
+      "dir": "power-spectrum-server",
       "title": "Galaxy spectra",
-      "repo": "HEP-KE/spectra-mcp-server",
+      "repo": "HEP-KE/power-spectrum-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -188,9 +188,9 @@
     },
     {
       "id": "gaia",
-      "dir": "gaia-mcp-server",
+      "dir": "gaia-data-server",
       "title": "Gaia stars",
-      "repo": "HEP-KE/gaia-mcp-server",
+      "repo": "HEP-KE/gaia-data-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -235,9 +235,9 @@
     },
     {
       "id": "lattice",
-      "dir": "lattice-mcp-server",
+      "dir": "lattice-qcd-server",
       "title": "Lattice QCD",
-      "repo": "nesar/lattice-mcp-server",
+      "repo": "nesar/lattice-qcd-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -271,9 +271,9 @@
     },
     {
       "id": "bbn",
-      "dir": "bbn-mcp-server",
+      "dir": "bbn-server",
       "title": "Big Bang nucleosynthesis",
-      "repo": "nesar/bbn-mcp-server",
+      "repo": "nesar/bbn-server",
       "target_repo": null,
       "also_at": [
         "nesar-ai-assistant/bbn-mcp-server (fork, identical history)"
@@ -406,9 +406,9 @@
     },
     {
       "id": "sn",
-      "dir": "sn-mcp-server",
+      "dir": "supernova-data-server",
       "title": "Type Ia supernovae",
-      "repo": "HEP-KE/sn-mcp-server",
+      "repo": "HEP-KE/supernova-data-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -458,9 +458,9 @@
     },
     {
       "id": "galaxy-surveys",
-      "dir": "galaxy-surveys-mcp-server",
+      "dir": "galaxy-survey-data-server",
       "title": "Galaxy surveys",
-      "repo": "HEP-KE/galaxy-surveys-mcp-server",
+      "repo": "HEP-KE/galaxy-survey-data-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -524,9 +524,9 @@
     },
     {
       "id": "cmb-data",
-      "dir": "cmb-data-mcp-server",
+      "dir": "cmb-data-server",
       "title": "CMB data",
-      "repo": "HEP-KE/cmb-data-mcp-server",
+      "repo": "HEP-KE/cmb-data-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -576,9 +576,9 @@
     },
     {
       "id": "weak-lensing",
-      "dir": "weak-lensing-mcp-server",
+      "dir": "weak-lensing-data-server",
       "title": "Weak lensing",
-      "repo": "HEP-KE/weak-lensing-mcp-server",
+      "repo": "HEP-KE/weak-lensing-data-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -632,9 +632,9 @@
     },
     {
       "id": "clusters",
-      "dir": "clusters-mcp-server",
+      "dir": "galaxy-cluster-data-server",
       "title": "Galaxy clusters",
-      "repo": "HEP-KE/clusters-mcp-server",
+      "repo": "HEP-KE/galaxy-cluster-data-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -686,9 +686,9 @@
     },
     {
       "id": "starter",
-      "dir": "science-mcp-server-starter",
+      "dir": "science-starter-server",
       "title": "Science MCP server starter",
-      "repo": "HEP-KE/science-mcp-server-starter",
+      "repo": "HEP-KE/science-starter-server",
       "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
@@ -715,9 +715,9 @@
     },
     {
       "id": "toolkit",
-      "dir": "mcp-server-toolkit",
+      "dir": "server-toolkit",
       "title": "MCP server toolkit",
-      "repo": "HEP-KE/mcp-server-toolkit",
+      "repo": "HEP-KE/server-toolkit",
       "target_repo": null,
       "maintained": true,
       "kind": "library",
@@ -734,7 +734,7 @@
     },
     {
       "id": "sld",
-      "dir": "sld-mcp",
+      "dir": null,
       "title": "SLD data",
       "repo": "HEP-KE/sld-mcp",
       "target_repo": null,
@@ -776,7 +776,8 @@
         "scan_cut_threshold",
         "compare_cuts"
       ],
-      "prefix": "sld"
+      "prefix": "sld",
+      "note": "Collaborator's server (scorrodi): listed as a hosted endpoint only; code is not kept or modified in this library."
     },
     {
       "id": "cosmoexplorer",

@@ -14,13 +14,13 @@ All the servers:
 
 
 https://github.com/nesar/desc_mcp_server (cosmology/HPC compatible) --- copy this code https://github.com/HEP-KE
-https://github.com/nesar/bbn-mcp-server (trial/HPC compatible)
-https://github.com/nesar/lattice-mcp-server (analysis/cosmology)
-https://github.com/HEP-KE/spectra-mcp-server (analysis/cosmology)
-https://github.com/HEP-KE/gaia-mcp-server (data/cosmology)
-https://github.com/HEP-KE/cosmic_emulator_server (analysis/cosmology)
+https://github.com/nesar/bbn-server (trial/HPC compatible)
+https://github.com/nesar/lattice-qcd-server (analysis/cosmology)
+https://github.com/HEP-KE/power-spectrum-server (analysis/cosmology)
+https://github.com/HEP-KE/gaia-data-server (data/cosmology)
+https://github.com/HEP-KE/cosmo-emulator-server (analysis/cosmology)
 
-https://github.com/HEP-KE/science-mcp-server-starter (tutorial)
+https://github.com/HEP-KE/science-starter-server (tutorial)
 https://github.com/nesar-ai-assistant/mcp-server-toolkit (tutorial) --- copy this code https://github.com/HEP-KE
 
 https://github.com/nesar-ai-assistant/sn-mcp-server (data/cosmology) --- copy this code https://github.com/HEP-KE

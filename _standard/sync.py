@@ -1,6 +1,6 @@
 """Copy the generic HEP-KE MCP server files into one or more servers.
 
-    python _standard/sync.py sn-mcp-server lattice-mcp-server
+    python _standard/sync.py supernova-data-server lattice-qcd-server
     python _standard/sync.py --all            # every server listed in catalog.json with maintained=true
     python _standard/sync.py --check --all    # report drift, change nothing (exit 1 on drift)
 
@@ -38,7 +38,7 @@ GENERIC = [
     ".python-version",
 ]
 HPC_ONLY = ["mcp_server/dispatch.py"]
-DISPATCH_SUPERSET = {"desc-mcp-server", "desc-mcp-containers"}
+DISPATCH_SUPERSET = {"desc-mcp-server"}
 
 
 def server_cfg(server: Path) -> dict:

@@ -72,7 +72,7 @@ Ports: 8000 starter, 8001 spectra, 8002 gaia, 8003 cosmic, 8004 desc,
 - Slow tools set `fn.weight = "heavy"`; the wrapper serializes them and
   sends MCP progress heartbeats.
 - Data servers tag every tool with `@data_kind(...)` and keep a registry
-  (see the data-family conventions in `sn-mcp-server/docs/CONVENTIONS.md`).
+  (see the data-family conventions in `supernova-data-server/docs/CONVENTIONS.md`).
 
 ## HPC dispatch (IRI / Globus) - `hpc = true`
 
