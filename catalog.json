@@ -5,8 +5,8 @@
       "id": "desc",
       "dir": "desc-mcp-server",
       "title": "DESC cosmology",
-      "repo": "nesar/desc_mcp_server",
-      "target_repo": "HEP-KE/desc_mcp_server",
+      "repo": "HEP-KE/desc_mcp_server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -90,6 +90,9 @@
         "get_dispatch",
         "auth_status",
         "export_dispatch_pack"
+      ],
+      "also_at": [
+        "nesar/desc_mcp_server (previous home)"
       ]
     },
     {
@@ -315,8 +318,8 @@
       "id": "sterile-nu-bbn",
       "dir": "sterile-nu-bbn-server",
       "title": "Sterile neutrinos and BBN",
-      "repo": "nesar-ai-assistant/sterile-nu-bbn-server",
-      "target_repo": "nesar/sterile-nu-bbn-server",
+      "repo": "nesar/sterile-nu-bbn-server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -352,14 +355,17 @@
         "export_dispatch_pack",
         "get_dispatch",
         "set_dispatch"
+      ],
+      "also_at": [
+        "nesar-ai-assistant/sterile-nu-bbn-server (previous home)"
       ]
     },
     {
       "id": "inelastic-dm",
       "dir": "inelastic-dm-server",
       "title": "Inelastic dark matter",
-      "repo": "nesar-ai-assistant/inelastic-dm-server",
-      "target_repo": "nesar/inelastic-dm-server",
+      "repo": "nesar/inelastic-dm-server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -393,14 +399,17 @@
         "export_dispatch_pack",
         "get_dispatch",
         "set_dispatch"
+      ],
+      "also_at": [
+        "nesar-ai-assistant/inelastic-dm-server (previous home)"
       ]
     },
     {
       "id": "sn",
       "dir": "sn-mcp-server",
       "title": "Type Ia supernovae",
-      "repo": "nesar-ai-assistant/sn-mcp-server",
-      "target_repo": "HEP-KE/sn-mcp-server",
+      "repo": "HEP-KE/sn-mcp-server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -442,14 +451,17 @@
         "export_dispatch_pack",
         "get_dispatch",
         "set_dispatch"
+      ],
+      "also_at": [
+        "nesar-ai-assistant/sn-mcp-server (previous home)"
       ]
     },
     {
       "id": "galaxy-surveys",
       "dir": "galaxy-surveys-mcp-server",
       "title": "Galaxy surveys",
-      "repo": "nesar-ai-assistant/galaxy-surveys-mcp-server",
-      "target_repo": "HEP-KE/galaxy-surveys-mcp-server",
+      "repo": "HEP-KE/galaxy-surveys-mcp-server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -505,14 +517,17 @@
         "export_dispatch_pack",
         "get_dispatch",
         "set_dispatch"
+      ],
+      "also_at": [
+        "nesar-ai-assistant/galaxy-surveys-mcp-server (previous home)"
       ]
     },
     {
       "id": "cmb-data",
       "dir": "cmb-data-mcp-server",
       "title": "CMB data",
-      "repo": "nesar-ai-assistant/cmb-data-mcp-server",
-      "target_repo": "HEP-KE/cmb-data-mcp-server",
+      "repo": "HEP-KE/cmb-data-mcp-server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -554,14 +569,17 @@
         "export_dispatch_pack",
         "get_dispatch",
         "set_dispatch"
+      ],
+      "also_at": [
+        "nesar-ai-assistant/cmb-data-mcp-server (previous home)"
       ]
     },
     {
       "id": "weak-lensing",
       "dir": "weak-lensing-mcp-server",
       "title": "Weak lensing",
-      "repo": "nesar-ai-assistant/weak-lensing-mcp-server",
-      "target_repo": "HEP-KE/weak-lensing-mcp-server",
+      "repo": "HEP-KE/weak-lensing-mcp-server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -607,14 +625,17 @@
         "export_dispatch_pack",
         "get_dispatch",
         "set_dispatch"
+      ],
+      "also_at": [
+        "nesar-ai-assistant/weak-lensing-mcp-server (previous home)"
       ]
     },
     {
       "id": "clusters",
       "dir": "clusters-mcp-server",
       "title": "Galaxy clusters",
-      "repo": "nesar-ai-assistant/clusters-mcp-server",
-      "target_repo": "HEP-KE/clusters-mcp-server",
+      "repo": "HEP-KE/clusters-mcp-server",
+      "target_repo": null,
       "maintained": true,
       "maintainer": "nesar",
       "hosted_url": null,
@@ -658,6 +679,9 @@
         "export_dispatch_pack",
         "get_dispatch",
         "set_dispatch"
+      ],
+      "also_at": [
+        "nesar-ai-assistant/clusters-mcp-server (previous home)"
       ]
     },
     {
@@ -693,8 +717,8 @@
       "id": "toolkit",
       "dir": "mcp-server-toolkit",
       "title": "MCP server toolkit",
-      "repo": "nesar-ai-assistant/mcp-server-toolkit",
-      "target_repo": "HEP-KE/mcp-server-toolkit",
+      "repo": "HEP-KE/mcp-server-toolkit",
+      "target_repo": null,
       "maintained": true,
       "kind": "library",
       "maintainer": "nesar",
@@ -703,7 +727,10 @@
       ],
       "hpc": false,
       "hosted_url": null,
-      "description": "Python library with shared scaffolding for science MCP servers: ArtifactResult, tool discovery from pyproject, a CLI and hosted-output publishing. Compare with the server standard in its README."
+      "description": "Python library with shared scaffolding for science MCP servers: ArtifactResult, tool discovery from pyproject, a CLI and hosted-output publishing. Compare with the server standard in its README.",
+      "also_at": [
+        "nesar-ai-assistant/mcp-server-toolkit (previous home)"
+      ]
     },
     {
       "id": "sld",

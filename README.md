@@ -26,26 +26,26 @@ README.txt              original goals and server list
 
 | server | repo | tags | HPC |
 |---|---|---|---|
-| desc-mcp-server | nesar/desc_mcp_server | analysis, cosmology | yes |
+| desc-mcp-server | HEP-KE/desc_mcp_server | analysis, cosmology | yes |
 | cosmic_emulator_server | HEP-KE/cosmic_emulator_server | analysis, cosmology | yes |
 | spectra-mcp-server | HEP-KE/spectra-mcp-server | analysis, cosmology | yes |
 | gaia-mcp-server | HEP-KE/gaia-mcp-server | data, cosmology | yes |
-| sn-mcp-server | nesar-ai-assistant/sn-mcp-server | data, cosmology | yes |
-| galaxy-surveys-mcp-server | nesar-ai-assistant/galaxy-surveys-mcp-server | data, cosmology | yes |
-| cmb-data-mcp-server | nesar-ai-assistant/cmb-data-mcp-server | data, cosmology | yes |
-| weak-lensing-mcp-server | nesar-ai-assistant/weak-lensing-mcp-server | data, cosmology | yes |
-| clusters-mcp-server | nesar-ai-assistant/clusters-mcp-server | data, cosmology | yes |
+| sn-mcp-server | HEP-KE/sn-mcp-server | data, cosmology | yes |
+| galaxy-surveys-mcp-server | HEP-KE/galaxy-surveys-mcp-server | data, cosmology | yes |
+| cmb-data-mcp-server | HEP-KE/cmb-data-mcp-server | data, cosmology | yes |
+| weak-lensing-mcp-server | HEP-KE/weak-lensing-mcp-server | data, cosmology | yes |
+| clusters-mcp-server | HEP-KE/clusters-mcp-server | data, cosmology | yes |
 | lattice-mcp-server | nesar/lattice-mcp-server | analysis, physics | no |
 | bbn-mcp-server | nesar/bbn-mcp-server | analysis, trial, cosmology, physics | yes |
-| sterile-nu-bbn-server | nesar-ai-assistant/sterile-nu-bbn-server | analysis, trial, physics, cosmology | yes |
-| inelastic-dm-server | nesar-ai-assistant/inelastic-dm-server | analysis, trial, physics | yes |
+| sterile-nu-bbn-server | nesar/sterile-nu-bbn-server | analysis, trial, physics, cosmology | yes |
+| inelastic-dm-server | nesar/inelastic-dm-server | analysis, trial, physics | yes |
 | science-mcp-server-starter | HEP-KE/science-mcp-server-starter | tutorial | no |
-| mcp-server-toolkit | nesar-ai-assistant/mcp-server-toolkit | tutorial (library) | no |
+| mcp-server-toolkit | HEP-KE/mcp-server-toolkit | tutorial (library) | no |
 | sld-mcp | HEP-KE/sld-mcp (scorrodi) | data, physics | hosted only |
 | CosmoExplorer | endpoint only, https://cosmoexplorer.alcf.anl.gov/mcp | data, cosmology | hosted only |
 
-`catalog.json` is the source of truth; `target_repo` records the planned
-moves from README.txt.
+`catalog.json` is the source of truth. Repos copied to new homes (README.txt)
+keep their previous home in `also_at`; local checkouts call it the `legacy` remote.
 
 ## Everyday commands
 

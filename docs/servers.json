@@ -4,7 +4,7 @@
     "title": "CMB data",
     "description": "Public CMB data: Planck PR3 component-separated maps, Planck/ACT/SPT bandpowers + lensing, published chains (comparison only)",
     "dir": "cmb-data-mcp-server",
-    "repo": "nesar-ai-assistant/cmb-data-mcp-server",
+    "repo": "HEP-KE/cmb-data-mcp-server",
     "tags": [
       "data",
       "cosmology"
@@ -93,7 +93,7 @@
     "title": "Galaxy clusters",
     "description": "Galaxy-cluster catalogues (Planck PSZ2, SPT-SZ/SPTpol/SPT-3G, ACT DR6, eROSITA eRASS1): harmonised fetch, M500-z and sky plots, crossmatch, mass calibration, LCDM count predictions",
     "dir": "clusters-mcp-server",
-    "repo": "nesar-ai-assistant/clusters-mcp-server",
+    "repo": "HEP-KE/clusters-mcp-server",
     "tags": [
       "data",
       "cosmology"
@@ -140,7 +140,7 @@
     "title": "Galaxy surveys",
     "description": "Spectroscopic galaxy surveys: BAO/RSD compilations (DESI DR2/DR1, eBOSS DR16, BOSS DR12, 6dFGS, SDSS MGS) and DES Y6 angular BAO with fits and plots, plus SDSS SkyServer, GSWLC-A2 and Euclid DR1 (incl. ECLIPSE strong lenses) galaxy-catalog tools.",
     "dir": "galaxy-surveys-mcp-server",
-    "repo": "nesar-ai-assistant/galaxy-surveys-mcp-server",
+    "repo": "HEP-KE/galaxy-surveys-mcp-server",
     "tags": [
       "data",
       "cosmology"
@@ -199,7 +199,7 @@
     "title": "Type Ia supernovae",
     "description": "Type Ia supernova cosmology: Pantheon+, DES-SN5YR and Union3 Hubble diagrams, full-covariance LCDM/wCDM/w0waCDM fits, contours and sample comparisons.",
     "dir": "sn-mcp-server",
-    "repo": "nesar-ai-assistant/sn-mcp-server",
+    "repo": "HEP-KE/sn-mcp-server",
     "tags": [
       "data",
       "cosmology"
@@ -244,7 +244,7 @@
     "title": "Weak lensing",
     "description": "Public weak-lensing data (KiDS-1000 shear catalogue subsets; data vectors; published chains for comparison): DES Y3 (Y6 pending), KiDS-1000, KiDS-Legacy, HSC Y3 cosmic shear / 3x2pt data vectors, n(z), covariances and chains",
     "dir": "weak-lensing-mcp-server",
-    "repo": "nesar-ai-assistant/weak-lensing-mcp-server",
+    "repo": "HEP-KE/weak-lensing-mcp-server",
     "tags": [
       "data",
       "cosmology"
@@ -439,7 +439,7 @@
     "title": "DESC cosmology",
     "description": "The LSST DESC cosmology stack (CCL, sacc, firecrown, augur, TXPipe, TJPCov, NaMaster, Smokescreen) as agent tools, with HPC dispatch via hep-genesis.",
     "dir": "desc-mcp-server",
-    "repo": "nesar/desc_mcp_server",
+    "repo": "HEP-KE/desc_mcp_server",
     "tags": [
       "analysis",
       "cosmology"
@@ -559,7 +559,7 @@
     "title": "Inelastic dark matter",
     "description": "Inelastic dark matter predictions: recoil spectra, relic density, and cosmological constraints motivated by the LZ 248 keV event",
     "dir": "inelastic-dm-server",
-    "repo": "nesar-ai-assistant/inelastic-dm-server",
+    "repo": "nesar/inelastic-dm-server",
     "tags": [
       "analysis",
       "trial",
@@ -628,7 +628,7 @@
     "title": "Sterile neutrinos and BBN",
     "description": "Sterile neutrino particle physics with Big Bang Nucleosynthesis cosmology.",
     "dir": "sterile-nu-bbn-server",
-    "repo": "nesar-ai-assistant/sterile-nu-bbn-server",
+    "repo": "nesar/sterile-nu-bbn-server",
     "tags": [
       "analysis",
       "trial",
@@ -667,7 +667,7 @@
     "title": "MCP server toolkit",
     "description": "Python library with shared scaffolding for science MCP servers: ArtifactResult, tool discovery from pyproject, a CLI and hosted-output publishing. Compare with the server standard in its README.",
     "dir": "mcp-server-toolkit",
-    "repo": "nesar-ai-assistant/mcp-server-toolkit",
+    "repo": "HEP-KE/mcp-server-toolkit",
     "tags": [
       "tutorial"
     ],
