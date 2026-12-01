@@ -14,6 +14,7 @@ _standard/
   STANDARD.md           layout, [tool.mcp-server], HPC dispatch, environments, CI, README sections
   template/             generic files shared verbatim by every server
   README.template.md    README skeleton
+  new_server.py         scaffold a new server that passes the standard
   sync.py               copy generic files into servers / check drift
   audit.py              compliance table, test runner, catalog refresh
   build_site.py         render docs/ from catalog.json
@@ -64,6 +65,13 @@ uv run --no-project --python 3.12 _standard/sync.py --check --all   # generic-fi
 uv run --no-project --python 3.12 _standard/audit.py --run-tests    # compliance + every server's tests
 uv run --no-project --python 3.12 _standard/audit.py --write-catalog
 uv run --no-project --python 3.12 _standard/build_site.py           # regenerate docs/
+```
+
+Add a new server (see `.claude/skills/hep-server-library/SKILL.md` for the full workflow):
+
+```bash
+uv run --no-project --python 3.12 _standard/new_server.py <topic>-server \
+  --prefix <p> --title "<Title>" --tags analysis particle-physics [--hpc] --description "<one sentence>"
 ```
 
 Set up one server:

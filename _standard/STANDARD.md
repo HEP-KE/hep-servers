@@ -7,6 +7,9 @@ person) that knows one server knows them all. The data-server family
 this shape; v1 generalises it to analysis, trial and tutorial servers and
 makes HPC dispatch optional.
 
+New servers: `python _standard/new_server.py <topic>-server --prefix p --title T --tags ...`
+(scaffold that passes this standard; data servers are named `<topic>-data-server`).
+
 Generic files live in `_standard/template/`. Copy them with
 `python _standard/sync.py <server-dir>`; check every server with
 `python _standard/audit.py`.
