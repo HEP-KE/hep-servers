@@ -307,7 +307,7 @@
     "repo": "HEP-KE/sld-mcp",
     "tags": [
       "data",
-      "physics"
+      "particle-physics"
     ],
     "hpc": false,
     "hosted_url": "https://sld-nersc.scorrodi.dev/mcp",
@@ -353,7 +353,7 @@
       "analysis",
       "trial",
       "cosmology",
-      "physics"
+      "nuclear-physics"
     ],
     "hpc": true,
     "port": 8006,
@@ -562,7 +562,7 @@
     "tags": [
       "analysis",
       "trial",
-      "physics"
+      "particle-physics"
     ],
     "hpc": true,
     "port": 8008,
@@ -598,7 +598,7 @@
     "repo": "nesar/lattice-qcd-server",
     "tags": [
       "analysis",
-      "physics"
+      "nuclear-physics"
     ],
     "hpc": false,
     "port": 8005,
@@ -631,7 +631,7 @@
     "tags": [
       "analysis",
       "trial",
-      "physics",
+      "particle-physics",
       "cosmology"
     ],
     "hpc": true,

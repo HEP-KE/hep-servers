@@ -54,7 +54,7 @@ tool_modules = ["tools.meta", "tools.sn", "mcp_server.dispatch"]   # meta first,
 ```
 
 Tags: one or more categories `data`, `analysis`, `trial`, `tutorial`, plus
-domains `cosmology`, `physics`. HPC is the `hpc` flag, not a tag. The library
+domains `cosmology`, `particle-physics`, `nuclear-physics`. HPC is the `hpc` flag, not a tag. The library
 website reads these fields, so this table is the single source of truth.
 
 Ports: 8000 starter, 8001 spectra, 8002 gaia, 8003 cosmic, 8004 desc,

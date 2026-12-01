@@ -35,13 +35,13 @@ README.txt              original goals and server list
 | cmb-data-server | HEP-KE/cmb-data-server | data, cosmology | yes |
 | weak-lensing-data-server | HEP-KE/weak-lensing-data-server | data, cosmology | yes |
 | galaxy-cluster-data-server | HEP-KE/galaxy-cluster-data-server | data, cosmology | yes |
-| lattice-qcd-server | nesar/lattice-qcd-server | analysis, physics | no |
-| bbn-server | nesar/bbn-server | analysis, trial, cosmology, physics | yes |
-| sterile-nu-bbn-server | nesar/sterile-nu-bbn-server | analysis, trial, physics, cosmology | yes |
-| inelastic-dm-server | nesar/inelastic-dm-server | analysis, trial, physics | yes |
+| lattice-qcd-server | nesar/lattice-qcd-server | analysis, nuclear-physics | no |
+| bbn-server | nesar/bbn-server | analysis, trial, cosmology, nuclear-physics | yes |
+| sterile-nu-bbn-server | nesar/sterile-nu-bbn-server | analysis, trial, particle-physics, cosmology | yes |
+| inelastic-dm-server | nesar/inelastic-dm-server | analysis, trial, particle-physics | yes |
 | science-starter-server | HEP-KE/science-starter-server | tutorial | no |
 | server-toolkit | HEP-KE/server-toolkit | tutorial (library) | no |
-| SLD data | hosted endpoint https://sld-nersc.scorrodi.dev/mcp (code: HEP-KE/sld-mcp) | data, physics | hosted only |
+| SLD data | hosted endpoint https://sld-nersc.scorrodi.dev/mcp (code: HEP-KE/sld-mcp) | data, particle-physics | hosted only |
 | CosmoExplorer | endpoint only, https://cosmoexplorer.alcf.anl.gov/mcp | data, cosmology | hosted only |
 
 Collaborators' servers are listed on the website by their hosted endpoint

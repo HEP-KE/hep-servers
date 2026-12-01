@@ -11,7 +11,7 @@ and what it is built on.
 | | |
 |---|---|
 | Category | data / analysis / trial / tutorial |
-| Domain | cosmology / physics |
+| Domain | cosmology / particle physics / nuclear physics |
 | HPC dispatch | yes (IRI + Globus via hep-genesis) / no |
 | Skill prefix | `<p>` (`list_<p>_skills`, `load_<p>_skill`) |
 | Default port | `<port>` (streamable-http) |
