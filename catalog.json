@@ -780,9 +780,9 @@
       "note": "Collaborator's server (scorrodi): listed as a hosted endpoint only; code is not kept or modified in this library."
     },
     {
-      "id": "cosmoexplorer",
+      "id": "opencosmo-portal",
       "dir": null,
-      "title": "CosmoExplorer",
+      "title": "OpenCosmo Portal",
       "repo": null,
       "target_repo": null,
       "maintained": false,
@@ -793,7 +793,8 @@
       ],
       "hpc": false,
       "hosted_url": "https://cosmoexplorer.alcf.anl.gov/mcp",
-      "description": "Hosted endpoint at ALCF; source code is not public."
+      "description": "Hosted endpoint at ALCF; source code is not public.",
+      "prefix": "opencosmo"
     }
   ]
 }

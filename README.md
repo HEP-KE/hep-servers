@@ -42,7 +42,7 @@ README.txt              original goals and server list
 | science-starter-server | HEP-KE/science-starter-server | tutorial | no |
 | server-toolkit | HEP-KE/server-toolkit | tutorial (library) | no |
 | SLD data | hosted endpoint https://sld-nersc.scorrodi.dev/mcp (code: HEP-KE/sld-mcp) | data, particle-physics | hosted only |
-| CosmoExplorer | endpoint only, https://cosmoexplorer.alcf.anl.gov/mcp | data, cosmology | hosted only |
+| OpenCosmo Portal | endpoint only, https://cosmoexplorer.alcf.anl.gov/mcp | data, cosmology | hosted only |
 
 Collaborators' servers are listed on the website by their hosted endpoint
 only; their code is not checked out, synced or pushed from here (SLD,

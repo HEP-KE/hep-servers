@@ -289,8 +289,8 @@
     "maintainer": "nesar"
   },
   {
-    "id": "cosmoexplorer",
-    "title": "CosmoExplorer",
+    "id": "opencosmo-portal",
+    "title": "OpenCosmo Portal",
     "description": "Hosted endpoint at ALCF; source code is not public.",
     "tags": [
       "data",
@@ -298,6 +298,7 @@
     ],
     "hpc": false,
     "hosted_url": "https://cosmoexplorer.alcf.anl.gov/mcp",
+    "prefix": "opencosmo",
     "maintainer": "ALCF"
   },
   {
