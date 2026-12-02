@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HEP-KE MCP Servers</title>
-<meta name="description" content="A library of science MCP servers for cosmology, particle physics and nuclear physics: public datasets, analysis codes and emulators as agent tools, with server-side skills and optional DOE HPC dispatch through IRI and Globus.">
+<title>HEP-KE Agent Ecosystem</title>
+<meta name="description" content="The HEP-KE agent ecosystem: science servers, skills, an agent client and DOE HPC access for cosmology, particle physics and nuclear physics.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='16.5' cy='7.5' r='3.4' fill='%23a96b0e'/%3E%3Cpath d='M14 10.5 3.5 20.5M15.5 12.5 8 19.5M12.5 9.5 6 14.5' stroke='%23a96b0e' stroke-width='1.4' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +83,8 @@ h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; letter-spacing: -.00
 .card p { color: var(--text-dim); font-size: 14.5px; }
 .card .ic { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); margin-bottom: 14px; }
 .card .ic svg { width: 18px; height: 18px; }
+a.card.eco { color: inherit; display: block; transition: border-color .15s, background .15s; }
+a.card.eco:hover { text-decoration: none; border-color: var(--text-faint); background: var(--bg2); }
 
 /* filters */
 .filters { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 22px; }
@@ -195,8 +197,9 @@ footer a { color: var(--text-dim); }
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top"><svg><use href="#logo"/></svg>HEP-KE MCP Servers</a>
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg>HEP-KE Agent Ecosystem</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#ecosystem">Ecosystem</a>
       <a href="#servers">Servers</a>
       <a href="#connect">Connect</a>
       <a href="#hpc">HPC</a>
@@ -208,11 +211,12 @@ footer a { color: var(--text-dim); }
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow"><span class="dot"></span><span>Open library · __N_SERVERS__ servers</span></span>
+    <span class="eyebrow"><span class="dot"></span><span>HEP-KE ecosystem · __N_SERVERS__ servers</span></span>
     <h1>High Energy Physics tools <em>for agents</em>.</h1>
-    <p class="lede">Public datasets, analysis codes and emulators, wrapped as Model Context Protocol servers. Each server ships its own skills, runs in its own environment, and can send heavy work to DOE supercomputers. Use them from hep-genesis-agent, Claude, Codex, ChatGPT or Antigravity.</p>
+    <p class="lede">An open ecosystem for doing physics with agents. Science servers bring public datasets, analysis codes and emulators. Skills show the agent how to use them. Heavy work runs on DOE supercomputers. Use it all from hep-genesis-agent, or from Claude, Codex, ChatGPT and Antigravity.</p>
     <div class="actions">
       <a class="btn primary" href="#servers"><svg><use href="#i-server"/></svg><span>Browse servers</span></a>
+      <a class="btn" href="#ecosystem">How it fits together</a>
       <a class="btn" href="#connect">Connect a client</a>
     </div>
     <div class="stats" aria-label="Library at a glance">
@@ -223,6 +227,24 @@ footer a { color: var(--text-dim); }
       <div class="stat"><b>__N_HOSTED__</b><span>hosted endpoints</span></div>
     </div>
   </div>
+
+  <section id="ecosystem">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Ecosystem</div>
+        <h2>How the pieces fit</h2>
+        <p class="sub">The servers are one part of a larger toolkit for running physics analyses with agents. Each part works on its own and works best with the others.</p>
+      </div>
+      <div class="grid g3">
+        <a class="card eco" href="#servers"><div class="ic"><svg><use href="#i-server"/></svg></div><h3>Science servers</h3><p>Public datasets, analysis codes and emulators for cosmology, particle physics and nuclear physics, each in its own environment.</p></a>
+        <a class="card eco" href="#build"><div class="ic"><svg><use href="#i-skill"/></svg></div><h3>Skills</h3><p>Every server ships recipes that tell an agent which tools to chain, how to check the numbers, and how to compare with published results.</p></a>
+        <a class="card eco" href="https://hep-ke.github.io/hep-genesis-releases/"><div class="ic"><svg><use href="#i-globe"/></svg></div><h3>hep-genesis-agent</h3><p>A desktop and command-line agent that drives these servers, plans research runs, and writes reports. Any other agent client works too.</p></a>
+        <a class="card eco" href="#hpc"><div class="ic"><svg><use href="#i-hpc"/></svg></div><h3>DOE supercomputers</h3><p>Heavy tools run on ALCF Polaris or NERSC Perlmutter through IRI and Globus, and return the same results as a local run.</p></a>
+        <a class="card eco" href="https://hep-ke.github.io/multiagent-client-demo/#cover"><div class="ic"><svg><use href="#i-code"/></svg></div><h3>Tutorial and template</h3><p>Building Scientific Agents walks through writing a server and connecting it to an agent. Start from the shared template.</p></a>
+        <a class="card eco" href="#connect"><div class="ic"><svg><use href="#i-check"/></svg></div><h3>Open standard</h3><p>The servers use the Model Context Protocol, so they connect to Claude, Codex, ChatGPT and Antigravity as well as hep-genesis-agent.</p></a>
+      </div>
+    </div>
+  </section>
 
   <section id="servers">
     <div class="wrap">
@@ -319,7 +341,7 @@ tests/              <span class="c">contract + smoke + science tests</span>
 .github/workflows/ci.yml</div>
         </div>
         <div class="grid" style="gap:12px">
-          <div class="card" style="padding:18px"><h3>Server-side skills</h3><p>Skills are Markdown recipes that sit next to the tools. The agent can load them as tools in any client, or as MCP prompts in clients that show prompts.</p></div>
+          <div class="card" style="padding:18px"><h3>Server-side skills</h3><p>Skills are Markdown recipes that sit next to the tools. The agent can load them as tools in any client, or as prompts in clients that show prompts.</p></div>
           <div class="card" style="padding:18px"><h3>Its own environment</h3><p><code>uv sync</code> builds the server's own <code>.venv</code> from a committed lock file. The launcher always uses that environment.</p></div>
           <div class="card" style="padding:18px"><h3>Tested the same way</h3><p>On every push, CI runs a lint, a shared contract test, the science tests and a live stdio smoke test. A weekly job also checks the public data downloads.</p></div>
         </div>
@@ -336,7 +358,7 @@ tests/              <span class="c">contract + smoke + science tests</span>
 <footer>
   <div class="wrap">
     <div>
-      <a class="brand" href="#top" style="font-size:14px"><svg style="width:20px;height:20px"><use href="#logo"/></svg>HEP-KE MCP Servers</a>
+      <a class="brand" href="#top" style="font-size:14px"><svg style="width:20px;height:20px"><use href="#logo"/></svg>HEP-KE Agent Ecosystem</a>
       <p style="margin-top:8px;max-width:56ch">Built by <a href="https://github.com/HEP-KE">HEP-KE</a>. Each server has its own license and maintainers. Generated from <code>catalog.json</code> on __BUILD_DATE__.</p>
     </div>
     <div class="links">
