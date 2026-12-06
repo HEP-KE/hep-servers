@@ -47,7 +47,7 @@
   {
     "id": "gaia",
     "title": "Gaia stars",
-    "description": "The Gaia DR2 solar neighbourhood: archive query (or bundled 100 pc snapshot), Babusiaux+18 quality cuts, HR diagrams, kinematics, Hyades, white dwarfs and the stellar luminosity function.",
+    "description": "The Gaia DR4 / DR2 solar neighbourhood: archive query (or bundled DR2 100 pc snapshot), Babusiaux+18 quality cuts, HR diagrams, kinematics, Hyades, white dwarfs and the stellar luminosity function.",
     "dir": "gaia-data-server",
     "repo": "HEP-KE/gaia-data-server",
     "tags": [
