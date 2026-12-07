@@ -795,6 +795,38 @@
       "hosted_url": "https://cosmoexplorer.alcf.anl.gov/mcp",
       "description": "Hosted endpoint at ALCF; source code is not public.",
       "prefix": "opencosmo"
+    },
+    {
+      "id": "mosaic",
+      "dir": "mosaic-server",
+      "title": "MOSAIC galaxy inference",
+      "repo": "StarNetLaboratory/mosaic-server",
+      "target_repo": null,
+      "maintained": true,
+      "maintainer": "ai4xia",
+      "hosted_url": null,
+      "tags": [
+        "analysis",
+        "cosmology"
+      ],
+      "hpc": false,
+      "port": 8015,
+      "prefix": "mosaic",
+      "name": "MOSAIC MCP Server",
+      "description": "Apache-2.0 simulation-trained MOSAIC research preview for native galaxy redshift, SFH, SED and missing-photometry reconstruction. Local CPU-only inference, flagship model only, two intra-op threads by default; no HPC dispatch or hosted endpoint. Synthetic-to-observational discrepancies and quantitative observational validity remain unresolved; no calibrated posterior. Optional FP32/math-SDPA recipe explicitly reports Intel AVX2 or tested AMD AUTO, without universal reproducibility guarantees.",
+      "skills": [
+        "mosaic-tour",
+        "mosaic-photometry-completion",
+        "mosaic-photometry-to-physics"
+      ],
+      "tools": [
+        "list_mosaic_models",
+        "describe_mosaic_model",
+        "compute_mosaic_predictions",
+        "list_mosaic_skills",
+        "load_mosaic_skill"
+      ],
+      "note": "Technical maintainer: Bin Xia (@ai4xia), role accepted. Support: https://github.com/StarNetLaboratory/mosaic-server/issues. Proposed maintained local registration retains StarNetLaboratory/mosaic-server; external repository placement is subject to upstream acceptance. Provisional citations: software research-preview-v0.1.0.dev3 and immutable flagship model revision 4b58e148e3ac1c2518398c6f54f943b199d60009."
     }
   ]
 }

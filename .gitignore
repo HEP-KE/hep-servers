@@ -20,3 +20,4 @@ __pycache__/
 !.claude/skills/
 /_prs/
 /logs/
+/mosaic-server/

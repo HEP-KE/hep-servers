@@ -624,6 +624,33 @@
     "maintainer": "nesar"
   },
   {
+    "id": "mosaic",
+    "title": "MOSAIC galaxy inference",
+    "description": "Apache-2.0 simulation-trained MOSAIC research preview for native galaxy redshift, SFH, SED and missing-photometry reconstruction. Local CPU-only inference, flagship model only, two intra-op threads by default; no HPC dispatch or hosted endpoint. Synthetic-to-observational discrepancies and quantitative observational validity remain unresolved; no calibrated posterior. Optional FP32/math-SDPA recipe explicitly reports Intel AVX2 or tested AMD AUTO, without universal reproducibility guarantees.",
+    "dir": "mosaic-server",
+    "repo": "StarNetLaboratory/mosaic-server",
+    "tags": [
+      "analysis",
+      "cosmology"
+    ],
+    "hpc": false,
+    "port": 8015,
+    "prefix": "mosaic",
+    "skills": [
+      "mosaic-tour",
+      "mosaic-photometry-completion",
+      "mosaic-photometry-to-physics"
+    ],
+    "tools": [
+      "list_mosaic_models",
+      "describe_mosaic_model",
+      "compute_mosaic_predictions",
+      "list_mosaic_skills",
+      "load_mosaic_skill"
+    ],
+    "maintainer": "ai4xia"
+  },
+  {
     "id": "sterile-nu-bbn",
     "title": "Sterile neutrinos and BBN",
     "description": "Sterile neutrino particle physics with Big Bang Nucleosynthesis cosmology.",
