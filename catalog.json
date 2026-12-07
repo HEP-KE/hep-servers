@@ -813,7 +813,7 @@
       "port": 8015,
       "prefix": "mosaic",
       "name": "MOSAIC MCP Server",
-      "description": "Apache-2.0 simulation-trained MOSAIC research preview for native galaxy redshift, SFH, SED and missing-photometry reconstruction. Local CPU-only inference, flagship model only, two intra-op threads by default; no HPC dispatch or hosted endpoint. Synthetic-to-observational discrepancies and quantitative observational validity remain unresolved; no calibrated posterior. Optional FP32/math-SDPA recipe explicitly reports Intel AVX2 or tested AMD AUTO, without universal reproducibility guarantees.",
+      "description": "MOSAIC \u2014 SkyPatch100 v4: Apache-2.0 simulation-trained research preview for conditional galaxy redshift, SFH, SED and missing-photometry reconstruction. Local CPU, flagship only; observational calibration and calibrated uncertainty remain unvalidated. Model: https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4. Optional CPU recipe has qualified, not universal, numerical reproducibility.",
       "skills": [
         "mosaic-tour",
         "mosaic-photometry-completion",
@@ -826,7 +826,7 @@
         "list_mosaic_skills",
         "load_mosaic_skill"
       ],
-      "note": "Technical maintainer: Bin Xia (@ai4xia), role accepted. Support: https://github.com/StarNetLaboratory/mosaic-server/issues. Proposed maintained local registration retains StarNetLaboratory/mosaic-server; external repository placement is subject to upstream acceptance. Provisional citations: software research-preview-v0.1.0.dev3 and immutable flagship model revision 4b58e148e3ac1c2518398c6f54f943b199d60009."
+      "note": "Technical maintainer: Bin Xia (@ai4xia), role accepted. Support: https://github.com/StarNetLaboratory/mosaic-server/issues. Maintained local registration retains StarNetLaboratory/mosaic-server, subject to upstream placement acceptance. Canonical model: StarNetLaboratory/MOSAIC-SkyPatch100-v4; immutable model-asset revision 4b58e148e3ac1c2518398c6f54f943b199d60009. Software citation: research-preview-v0.1.0.dev3. Source commit: 088a670b7d0a7f3392658295142cebea384fb8f3."
     }
   ]
 }

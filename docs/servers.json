@@ -626,7 +626,7 @@
   {
     "id": "mosaic",
     "title": "MOSAIC galaxy inference",
-    "description": "Apache-2.0 simulation-trained MOSAIC research preview for native galaxy redshift, SFH, SED and missing-photometry reconstruction. Local CPU-only inference, flagship model only, two intra-op threads by default; no HPC dispatch or hosted endpoint. Synthetic-to-observational discrepancies and quantitative observational validity remain unresolved; no calibrated posterior. Optional FP32/math-SDPA recipe explicitly reports Intel AVX2 or tested AMD AUTO, without universal reproducibility guarantees.",
+    "description": "MOSAIC — SkyPatch100 v4: Apache-2.0 simulation-trained research preview for conditional galaxy redshift, SFH, SED and missing-photometry reconstruction. Local CPU, flagship only; observational calibration and calibrated uncertainty remain unvalidated. Model: https://huggingface.co/StarNetLaboratory/MOSAIC-SkyPatch100-v4. Optional CPU recipe has qualified, not universal, numerical reproducibility.",
     "dir": "mosaic-server",
     "repo": "StarNetLaboratory/mosaic-server",
     "tags": [
