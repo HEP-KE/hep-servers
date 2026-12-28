@@ -86,3 +86,10 @@ The servers used to live in `~/Projects/Tutorials/` and
 `~/Projects/Tutorials/HEPKE/`. Those paths are now symlinks to the folders
 here, so notebooks and scripts that use the old paths keep working. Remove
 the symlinks once nothing refers to them.
+
+## License
+
+MIT — see [LICENSE](LICENSE). This covers the hub itself: the site,
+`catalog.json`, and the reusable scaffolding under `_standard/`
+(`new_server.py`, `sync.py`). Individual servers generated from the template
+carry their own MIT LICENSE in their own repositories.
